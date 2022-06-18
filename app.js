@@ -9,7 +9,7 @@ const FileStore = require('session-file-store')(session); // подключае�
 const cors = require('cors');
 const indexRouter = require('./routes/indexRouter');
 const productRouter = require('./routes/productRouter');
-
+const categoryRouter = require('./routes/categoryRouter');
 const registrRouter = require('./routes/registrRouter'); // подключаем роутер для регистрации
 
 const { checkSession, checkName } = require('./middlewares/checkAuth');
@@ -54,8 +54,8 @@ app.use(checkSession);
 
 app.use('/', indexRouter);
 app.use('/product', productRouter);
-
 app.use('/', registrRouter);
+app.use('/category', categoryRouter);
 
 // app.get('/calendar', (req, res) => {
 //   res.render('calendar99');

@@ -1,6 +1,6 @@
 const router = require('express').Router();
 const { Product } = require('../db/models');
-
+// Product
 router// добавление
   .route('/')
   .get(async (req, res) => {
@@ -23,7 +23,7 @@ router// добавление
       res.json({ error });
     }
   });
-router//удаление
+router // удаление
   .route('/:id')
   .delete(async (req, res, next) => {
     try {
@@ -37,7 +37,7 @@ router//удаление
       res.json({ error });
     }
   })
-  .get(async (req, res, next) => { // добавление
+  .get(async (req, res, next) => { // получение одного продукта
     try {
       const { id } = req.params;
       const product = await Product.findOne({
@@ -51,7 +51,7 @@ router//удаление
       res.json({ error });
     }
   })
-  .put(async (req, res, next) => {
+  .put(async (req, res, next) => { // обновление продукта
     try {
       let { name, describe, img } = req.body;
       if (name && describe && img) {
@@ -65,7 +65,7 @@ router//удаление
             where: {
               id: req.params.id,
             },
-          }
+          },
         );
         return res.json(prodEdit);
       }
@@ -75,4 +75,7 @@ router//удаление
       console.log(error);
     }
   });
+
+
+
 module.exports = router;

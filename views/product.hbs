@@ -2,8 +2,6 @@
   <form method='post' name='drug' action='' style="overflow: hidden; width: 100%; padding: 50px;">
     <input name='name' type='text' placeholder='Название' />
     <input name='describe' type='text' placeholder='Описание' />
-    <input name='price' type='text' placeholder='Цена' />
-    <input name='discount' type='text' placeholder='Цена со скидкой' />
     <label for='img'>
       <input name='img' type='text' placeholder='IMG' />
     </label>
@@ -19,14 +17,10 @@
           <div class='card-body'>
             <p class='card-title'>{{name}}</p>
             <span class='card-text hover'>{{describe}}</span>
-            <p class='card-text'></p>{{price}}₽</p>
-            <p>Цена со скидкой <p>
-            <p style="display: inline;" class='card-text discount-price' >{{discount}}₽</p></p></p>
-            <button type="click" href='#' data-id={{id}} class='btn btn-primary'>Купить</button>
             {{#if (Admin ../userId)}}
-            <button name="edit-button" type="click" href='#' data-id={{id}} class='btn btn-primary edit-button'><a style="color: #e1e2e3;" href="/product/{{id}}">Изменить</a></button>
-            <button type="click" href='#' data-type="delete" data-id={{id}} class='btn btn-primary delete-button'>Удалить</button>
-            {{/if}}
+            <button name="edit-button" type="click" href='#' data-id={{id}} class='btn btn-primary edit-button'><a style="color: #0d86ff;" href="/product/{{id}}">Изменить</a></button>
+            <button type="click" href='#' data-type="delete" data-id={{id}} class='btn btn-primary delete-button'>съесть</button>
+        {{#if (Admin ../userId)}}
           </div>
         </div>
       </li>
