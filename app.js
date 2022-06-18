@@ -8,7 +8,7 @@ const session = require('express-session'); // подключаем модуль
 const FileStore = require('session-file-store')(session); // подключаем модуль session-file-store
 const cors = require('cors');
 const indexRouter = require('./routes/indexRouter');
-// const productRouter = require('./routes/productRouter');
+const productRouter = require('./routes/productRouter');
 
 const registrRouter = require('./routes/registrRouter'); // подключаем роутер для регистрации
 
@@ -53,7 +53,7 @@ app.use(checkName);
 app.use(checkSession);
 
 app.use('/', indexRouter);
-// app.use('/product', productRouter);
+app.use('/product', productRouter);
 
 app.use('/', registrRouter);
 
