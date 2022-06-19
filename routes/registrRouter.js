@@ -58,7 +58,6 @@ router// вход проверка
   .post(async (req, res) => {
     try {
       const { email, password } = req.body;
-
       if (email && password) {
         const user = await User.findOne({ where: { email } });
         const passCheck = await bcrypt.compare(password, user.password);

@@ -1,7 +1,8 @@
 const router = require('express').Router();
+const { log } = require('osmosis');
 const { Product } = require('../db/models');
 // Product
-router// добавление
+router // добавление
   .route('/')
   .get(async (req, res) => {
     const product = await Product.findAll();
@@ -37,45 +38,83 @@ router // удаление
       res.json({ error });
     }
   })
-  .get(async (req, res, next) => { // получение одного продукта
+  // .get(async (req, res, next) => {
+  //   // получение одного продукта
+  //   try {
+  //     // const { id } = req.params;
+  //     // console.log(id);
+  //     // const product = await Product.findOne({
+  //     //   where: {
+  //     //     id,
+  //     //   },
+  //     // });
+  //     const prodChange = await Product.findAll({
+  //       where: { id: req.params.id },
+  //     });
+  //     // console.log(product);
+  //     // const { name } = product.dataValues;
+  //     // res.render('editProduct', { name, id });
+  //     res.json({ prodChange });
+  //   } catch (error) {
+  //     res.json({ error });
+  //   }
+  // })
+  // .post(async (req, res, next) => {
+  //   try {
+  //     const { name, describe, img } = req.body;
+  //     if (name && describe && img) {
+  //       const prodChange = await Product.findAll({
+  //         where: { id: req.params.id },
+  //       });
+  //       // console.log(product);
+  //       prodChange.title = req.body.title;
+  //       await prodChange.save();
+  //       res.json({ prodChange });
+  //     }
+  //   } catch (error) {
+  //     res.json({ error });
+  //   }
+  // });
+  .put(async (req, res, next) => {
+    // обновление продукта
     try {
-      const { id } = req.params;
-      const product = await Product.findOne({
-        where: {
-          id,
-        },
-      });
-      const { name } = product.dataValues;
-      res.render('editProduct', { name, id });
-    } catch (error) {
-      res.json({ error });
-    }
-  })
-  .put(async (req, res, next) => { // обновление продукта
-    try {
-      let { name, describe, img } = req.body;
-      if (name && describe && img) {
+      let { name, describe } = req.body;
+      if (name && describe) {
         const prodEdit = await Product.update(
           {
             name,
             describe,
-            img,
           },
           {
             where: {
               id: req.params.id,
             },
-          },
+          }
         );
         return res.json(prodEdit);
       }
-      // res.json({ name, describe, price, discount, img });
     } catch (error) {
-      // res.json({ error });
       console.log(error);
     }
+  })
+  .post(async (req, res, next) => {
+    try {
+      const { name, describe } = req.body;
+      if (name && describe) {
+        const prodChange = await Product.update(
+          { name, describe },
+          {
+            where: { id: req.params.id },
+          },
+        );
+        // console.log(product);
+        prodChange.title = req.body.title;
+        await prodChange.save();
+        res.json({ prodChange });
+      }
+    } catch (error) {
+      res.json({ error });
+    }
   });
-
-
 
 module.exports = router;

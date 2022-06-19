@@ -1,5 +1,6 @@
+      <script defer src="/js/product.js"></script>
   {{#if (Admin userId)}}
-  <form method='post' name='drug' action='' style="overflow: hidden; width: 100%; padding: 50px;">
+  <form method='post' name='product' action='' style="overflow: hidden; width: 100%; padding: 50px;">
     <input name='name' type='text' placeholder='Название' />
     <input name='describe' type='text' placeholder='Описание' />
     <label for='img'>
@@ -16,11 +17,11 @@
           <img src={{img}} class='card-img-top' alt='...' />
           <div class='card-body'>
             <p class='card-title'>{{name}}</p>
-            <span class='card-text hover'>{{describe}}</span>
+            <span class='card-text hover'>{{describe}}</span> <br>
             {{#if (Admin ../userId)}}
-            <button name="edit-button" type="click" href='#' data-id={{id}} class='btn btn-primary edit-button'><a style="color: #0d86ff;" href="/product/{{id}}">Изменить</a></button>
+            <button name="edit-button" type="click" href='#' data-id={{id}} class='btn btn-primary edit-button'>Изменить</button>
             <button type="click" href='#' data-type="delete" data-id={{id}} class='btn btn-primary delete-button'>съесть</button>
-        {{#if (Admin ../userId)}}
+        {{/if}}
           </div>
         </div>
       </li>
