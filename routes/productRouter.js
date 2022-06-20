@@ -37,46 +37,47 @@ router // удаление
     } catch (error) {
       res.json({ error });
     }
-  })
-  // .get(async (req, res, next) => {
-  //   // получение одного продукта
-  //   try {
-  //     // const { id } = req.params;
-  //     // console.log(id);
-  //     // const product = await Product.findOne({
-  //     //   where: {
-  //     //     id,
-  //     //   },
-  //     // });
-  //     const prodChange = await Product.findAll({
-  //       where: { id: req.params.id },
-  //     });
-  //     // console.log(product);
-  //     // const { name } = product.dataValues;
-  //     // res.render('editProduct', { name, id });
-  //     res.json({ prodChange });
-  //   } catch (error) {
-  //     res.json({ error });
-  //   }
-  // })
-  // .post(async (req, res, next) => {
-  //   try {
-  //     const { name, describe, img } = req.body;
-  //     if (name && describe && img) {
-  //       const prodChange = await Product.findAll({
-  //         where: { id: req.params.id },
-  //       });
-  //       // console.log(product);
-  //       prodChange.title = req.body.title;
-  //       await prodChange.save();
-  //       res.json({ prodChange });
-  //     }
-  //   } catch (error) {
-  //     res.json({ error });
-  //   }
-  // });
+  });
+// .get(async (req, res, next) => {
+//   // получение одного продукта
+//   try {
+//     // const { id } = req.params;
+//     // console.log(id);
+//     // const product = await Product.findOne({
+//     //   where: {
+//     //     id,
+//     //   },
+//     // });
+//     const prodChange = await Product.findAll({
+//       where: { id: req.params.id },
+//     });
+//     // console.log(product);
+//     // const { name } = product.dataValues;
+//     // res.render('editProduct', { name, id });
+//     res.json({ prodChange });
+//   } catch (error) {
+//     res.json({ error });
+//   }
+// })
+// .post(async (req, res, next) => {
+//   try {
+//     const { name, describe, img } = req.body;
+//     if (name && describe && img) {
+//       const prodChange = await Product.findAll({
+//         where: { id: req.params.id },
+//       });
+//       // console.log(product);
+//       prodChange.title = req.body.title;
+//       await prodChange.save();
+//       res.json({ prodChange });
+//     }
+//   } catch (error) {
+//     res.json({ error });
+//   }
+// });
+router // обновление продукта
+  .route('edit/:id')
   .put(async (req, res, next) => {
-    // обновление продукта
     try {
       let { name, describe } = req.body;
       if (name && describe) {
@@ -105,7 +106,7 @@ router // удаление
           { name, describe },
           {
             where: { id: req.params.id },
-          },
+          }
         );
         // console.log(product);
         prodChange.title = req.body.title;

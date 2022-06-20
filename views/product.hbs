@@ -8,18 +8,22 @@
     </label>
     <button type='submit' href='#' class='btn btn-primary'>Добавить</button>
   </form>
-  {{/if}}
+  {{/if }}
   <div style="overflow: hidden; width: 100%;">
   <ol class='list container' style='margin: 40px; display: flex; display: grid; gap: 1.5rem; grid-auto-flow: row dense; grid-template-columns: repeat(5,.2fr); list-style-type: none;'>
-    {{#each product}}
+    {{#each product }}
       <li id="div-{{id}}">
         <div class='card' style='width: 18rem;'>
           <img src={{img}} class='card-img-top' alt='...' />
           <div class='card-body'>
             <p class='card-title'>{{name}}</p>
-            <span class='card-text hover'>{{describe}}</span> <br>
+            <input type="text" class='input-name hidden' value={{name}}>
+            <span class='card-text hover'>{{describe}}</span>
+            <input type="text" class='input-desc hidden' value={{describe}}>
+            <br>
             {{#if (Admin ../userId)}}
             <button name="edit-button" type="click" href='#' data-id={{id}} class='btn btn-primary edit-button'>Изменить</button>
+            <button name="save" type="click" href='#' data-id={{id}} class='btn btn-primary save-button hidden'> сохранить</button>
             <button type="click" href='#' data-type="delete" data-id={{id}} class='btn btn-primary delete-button'>съесть</button>
         {{/if}}
           </div>
