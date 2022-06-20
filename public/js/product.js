@@ -4,6 +4,9 @@ const { product } = document.forms;
 
 const list = document.querySelector('.list');
 const block = document.querySelector('.container'); // все продукты
+// const { nameForm } = document.forms;
+const wrapper = document.querySelector('.wrapper');
+// console.log(nameForm, "!!" );
 
 product.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -31,7 +34,8 @@ product.addEventListener('submit', async (event) => {
 
           </div>
         </div>
-       </li>`
+       </li>
+       `
     );
   }
 });
@@ -66,30 +70,19 @@ block.addEventListener('click', async (e) => {
     card.querySelector('.input-desc').classList.toggle('hidden');
 
     console.log(card.querySelector('.card-title'));
-    // console.log('---------->', div);
-    console.log('---------->', card);
-    const response = await fetch(`/edit/${id}`);
-    if (response.ok) {
-      const result = await response.json();
-      // card.innerHTML =
-      // `
-      //  <div class='card-body'>
-      //     <p class='card-title'>${result.name}</p>
-      //       <span class='card-text hover'>${result.describe}</span> <br>
-      //      <button name="edit-button" type="click" href='#' data-id=${result.id} class='btn btn-primary edit-button'>Изменить</button>
-      //      <button type="click" href='#' data-type="delete" data-id=${result.id} class='btn btn-primary delete-button'>съесть</button>
-      //   </div>
-      // `;
-    }
   }
 });
 
-block.addEventListener('click', async (e) => {
+wrapper.addEventListener('click', async (e) => {
   e.preventDefault();
+  console.log('---------->', e.target.value);
   if (e.target.classList.contains('save-button')) {
     const { id } = e.target.dataset;
-    const data = Object.fromEntries(new FormData(product));
-    const response = await fetch(`/edit/${id}`, {
+    const nameForm = document.forms[`nameForm-${id}`];
+    console.log(nameForm, '!!');
+    const data = Object.fromEntries(new FormData(nameForm));
+    console.log(data, 'data');
+    const response = await fetch(`/product/edit/${id}`, {
       method: 'put',
       headers: {
         'Content-type': 'application/json',
@@ -97,7 +90,19 @@ block.addEventListener('click', async (e) => {
       body: JSON.stringify(data),
     });
     if (response.ok) {
-      console.log();
+      console.log('Success');
+      // const res = await response.json();
+      // console.log('--------->', res);
+      const { id } = e.target.dataset;
+      const div = document.getElementById(`div-${id}`);
+      const card = div.querySelector('.card-body');
+      card.querySelector('.card-title').classList.toggle('hidden');
+      card.querySelector('.card-text').classList.toggle('hidden');
+      card.querySelector('.edit-button').classList.toggle('hidden');
+
+      card.querySelector('.save-button').classList.toggle('hidden');
+      card.querySelector('.input-name').classList.toggle('hidden');
+      card.querySelector('.input-desc').classList.toggle('hidden');
     }
   }
 });
