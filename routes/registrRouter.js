@@ -38,8 +38,10 @@ router // registr route
           password,
           Number(process.env.SALTROUNDS),
         );
-        await User.create({ email, name, password: hashPass });
-        res.send(`<p> Регистрация прошла успешно! Данные учетной записи отправлены на email: <b>${req.body.email}. Авторизируйтесь после регистрации.</b></p><button><a href="/">Main page</a></button>`);
+        const user = await User.create({ email, name, password: hashPass });
+        req.session.userId = user.id;
+        req.session.name = user.name;
+        res.send(`<p> Регистрация прошла успешно! Данные учетной записи отправлены на email: <b>${req.body.email}.</b></p><button><a href="/">Main page</a></button>`);
         // res.redirect('/');
       }
     } catch (err) {
@@ -56,7 +58,6 @@ router// вход проверка
   .post(async (req, res) => {
     try {
       const { email, password } = req.body;
-
       if (email && password) {
         const user = await User.findOne({ where: { email } });
         const passCheck = await bcrypt.compare(password, user.password);

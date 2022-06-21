@@ -75,3 +75,11 @@
 
 **Совет:** Подумайте, какие сущности нужно создать в базе данных, какие понадобятся страницы для реализации этого функционала. Архитектуру приложения делайте на свое усмотрение. Рекомендую сделать приложение с чистого листа, не используя никакую "основу". При необходимости можно подглядывать в примеры кода с лекций или код заданий, которые вы делали ранее, но_ **_не копипастить код_**_, а писать все руками, вдумчиво и с вниманием к каждой детали._Как закончите, не забудьте сделать пулл-реквест!  
 Удачи!
+
+
+npx sequelize-cli model:generate --name User --attributes name:string,email:string,password:string,age:integer
+npx sequelize-cli model:generate --name Product --attributes name:string,describe:string,img:text,user_id:integer,category_id:integer
+npx sequelize-cli model:generate --name Category --attributes name:string,product_id:integer,user_id:integer
+npx sequelize-cli model:generate --name Order --attributes name:string,user_id:integer,product_id:integer,count:integer
+
+

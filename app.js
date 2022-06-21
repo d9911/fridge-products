@@ -7,9 +7,13 @@ const cookieParser = require('cookie-parser'); // подключаем моду�
 const session = require('express-session'); // подключаем модуль express-session
 const FileStore = require('session-file-store')(session); // подключаем модуль session-file-store
 const cors = require('cors');
-const indexRouter = require('./routes/indexRouter');
-// const productRouter = require('./routes/productRouter');
 
+// const multer = require('multer');// подключаем модуль multer для загрузки файлов 
+// const upload = multer({ dest: 'uploads/' });// подключаем модуль multer
+
+const indexRouter = require('./routes/indexRouter');
+const productRouter = require('./routes/productRouter');
+const categoryRouter = require('./routes/categoryRouter');
 const registrRouter = require('./routes/registrRouter'); // подключаем роутер для регистрации
 
 const { checkSession, checkName } = require('./middlewares/checkAuth');
@@ -39,7 +43,7 @@ app.use(session(sessionConfig)); // инициализация сессии
 app.use(cookieParser()); // инициализация куки
 
 hbs.registerPartials(`${__dirname}/views/partials`); // подключаем партиллеры
-hbs.registerHelper('Admin', (role) => (role == 1)); // разграничение Admina
+hbs.registerHelper('Admin', (role) => role == 1); // разграничение Admina
 
 app.set('views', path.join(__dirname, 'views')); // подключаем папку views
 app.set('view engine', 'hbs'); // подключаем пайтон для отображения в браузере
@@ -53,9 +57,9 @@ app.use(checkName);
 app.use(checkSession);
 
 app.use('/', indexRouter);
-// app.use('/product', productRouter);
-
+app.use('/product', productRouter);
 app.use('/', registrRouter);
+app.use('/category', categoryRouter);
 
 // app.get('/calendar', (req, res) => {
 //   res.render('calendar99');
@@ -66,4 +70,5 @@ app.use('/error', (req, res) => {
 });
 
 app.listen(PORT, () =>
-  console.log(`Server is awesome on http://localhost:${PORT}`, PORT));
+  console.log(`Server is awesome on http://localhost:${PORT}`, PORT)
+);

@@ -1,0 +1,46 @@
+      <script defer src="/js/product.js"></script>
+  {{#if (Admin userId)}}
+  <form method='post' name='product' action='' style="overflow: hidden; width: 100%; padding: 50px;">
+    <input name='name' type='text' placeholder='Название' />
+    <input name='describe' type='text' placeholder='Описание' />
+  <select class="" id="inputGroupSelect02" name="category">
+    <option selected>нету</option>
+    {{#each category}}
+    <option value={{this.id}}>{{this.name}}</option>
+ {{/each}}
+  </select>
+   <input class="img" type="file" name="image" placeholder="img" style="margin-top: 25px;">
+{{!-- /\добавление фото --}}
+    {{!-- <label for='img'>
+      <input name='img' type='text' placeholder='IMG' />
+    </label> --}}
+    <button type='submit' href='#' class='btn btn-primary'>Добавить</button>
+  </form>
+  {{/if }}
+  <div class="wrapper">
+  <div style="overflow: hidden; width: 100%;">
+  <ol class='list container' style='margin: 40px; display: flex; display: grid; gap: 1.5rem; grid-auto-flow: row dense; grid-template-columns: repeat(5,.2fr); list-style-type: none;'>
+    {{#each product }}
+    <form name="nameForm-{{id}}">
+      <li id="div-{{id}}">
+        <div class='card' style='width: 18rem;'>
+          <img src={{img}} class='card-img-top' alt='...' />
+          <div class='card-body'>
+            <p class='card-title'>{{name}}</p>
+            <input name='inputName' type="text" class='input-name hidden' value={{name}}>
+            <p class='card-text hover'>{{describe}}</p>
+            <input type="text" name="inputDesc" class='input-desc hidden' value={{describe}}>
+            <p class='card-text-categor hover'>{{this.Category.name}}</p>
+            {{#if (Admin ../userId)}}
+            <button name="edit-button" type="click" href='#' data-id={{id}} class='btn btn-primary edit-button'>Изменить</button>
+            <button name="save" type="button" href='#' data-id={{id}} class='btn btn-primary save-button hidden'> сохранить</button>
+            <button type="click" href='#' data-type="delete" data-id={{id}} class='btn btn-primary delete-button'>съесть</button>
+        {{/if}}
+          </div>
+        </div>
+      </li>
+      </form>
+    {{/each}}
+  </ol>
+</div>
+</div>
