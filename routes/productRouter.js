@@ -42,48 +42,24 @@ router // удаление
 
 router // обновление продукта
   .route('/edit/:id')
-  // .post(async (req, res, next) => {
-  //   try {
-  //     const { name, describe } = req.body;
-  //     if (name && describe) {
-  //       const prodChange = await Product.update(
-  //         { name, describe },
-  //         {
-  //           where: { id: req.params.id },
-  //         }
-  //       );
-  //       // console.log(product);
+
   //       prodChange.title = req.body.title;
   //       await prodChange.save();
   //       res.json({ prodChange });
-  //     }
-  //   } catch (error) {
-  //     res.json({ error });
-  //   }
-  // })
+
   .put(async (req, res, next) => {
     console.log('data', req.body);
-
     try {
       let { inputName, inputDesc } = req.body;
-      // console.log('1');
-      console.log(req.body);
+      // console.log('1', req.body);
       if (inputName && inputDesc) {
         // console.log('2');
         const prodEdit = await Product.update(
-          // where:
-          {
-            name: inputName,
-            describe: inputDesc,
-          },
-          {
-            where: {
-              id: req.params.id,
-            },
-          },
+          { name: inputName, describe: inputDesc },
+          { where: { id: req.params.id } }
         );
-        console.log('3');
-        return res.json(prodEdit);
+        // console.log('3', { name: inputName, describe: inputDesc });
+        return res.json({ name: inputName, describe: inputDesc });
       }
     } catch (error) {
       console.log(error);

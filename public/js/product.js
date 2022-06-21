@@ -11,6 +11,7 @@ const wrapper = document.querySelector('.wrapper');
 product.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(product));
+  // console.log(data, 'data');
   const response = await fetch('/product', {
     method: 'post',
     headers: {
@@ -75,11 +76,11 @@ block.addEventListener('click', async (e) => {
 
 wrapper.addEventListener('click', async (e) => {
   e.preventDefault();
-  console.log('---------->', e.target.value);
+  // console.log('---------->', e.target.value, '79');
   if (e.target.classList.contains('save-button')) {
     const { id } = e.target.dataset;
     const nameForm = document.forms[`nameForm-${id}`];
-    console.log(nameForm, '!!');
+    // console.log(nameForm, '!!');
     const data = Object.fromEntries(new FormData(nameForm));
     console.log(data, 'data');
     const response = await fetch(`/product/edit/${id}`, {
@@ -91,11 +92,15 @@ wrapper.addEventListener('click', async (e) => {
     });
     if (response.ok) {
       console.log('Success');
-      // const res = await response.json();
-      // console.log('--------->', res);
+      const res = await response.json();
+      console.log('-----res---->', res.name, res.describe);
       const { id } = e.target.dataset;
       const div = document.getElementById(`div-${id}`);
       const card = div.querySelector('.card-body');
+      const nameP = card.querySelector('.card-title');
+      const descP = card.querySelector('.card-text');
+      nameP.innerText = res.name;
+      descP.innerText = res.describe;
       card.querySelector('.card-title').classList.toggle('hidden');
       card.querySelector('.card-text').classList.toggle('hidden');
       card.querySelector('.edit-button').classList.toggle('hidden');
