@@ -30,7 +30,7 @@
             <input name='inputName' type="text" class='input-name hidden' value={{name}}>
             <p class='card-text hover'>{{describe}}</p>
             <input type="text" name="inputDesc" class='input-desc hidden' value={{describe}}>
-            <p class='card-text-categor hover'>{{this.Category.name}}</p>
+            <p class='card-categor hover'>{{this.Category.name}}</p>
             {{#if (Admin ../userId)}}
             <button name="edit-button" type="click" href='#' data-id={{id}} class='btn btn-primary edit-button'>Изменить</button>
             <button name="save" type="button" href='#' data-id={{id}} class='btn btn-primary save-button hidden'> сохранить</button>

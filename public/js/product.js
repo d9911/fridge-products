@@ -1,27 +1,23 @@
-// const { response } = require('express');
-
 const { product } = document.forms;
-
 const list = document.querySelector('.list');
 const block = document.querySelector('.container'); // все продукты
-// const { nameForm } = document.forms;
 const categoryId = document.getElementById('inputGroupSelect02');
-
 const wrapper = document.querySelector('.wrapper');
-// console.log(nameForm, "!!" );
 
 product.addEventListener('submit', async (event) => {
   event.preventDefault();
-  console.log(categoryId.value, 'catid----------<');
+  // console.log(categoryId.value, 'catid----------<'); // положить это id в базу категории
   // const data = Object.fromEntries(new FormData(product));
   // console.log(data, 'data');
-
+  // console.log(req.headers);
   const response = await fetch('/product', {
     method: 'post',
+
     // headers: {
     //   'Content-type': 'application/json',
     // },
     // body: JSON.stringify(data),
+
     body: new FormData(product),
   });
   if (response.ok) {
@@ -29,20 +25,25 @@ product.addEventListener('submit', async (event) => {
     console.log(res, 'res');
     list.insertAdjacentHTML(
       'beforeend',
-      `<li id="div-${res.id}" >
-      <div class='card' style='width: 18rem;'>
-        <img src=${res.prod.img} class='card-img-top' alt='...' />
-        <div class='card-body'>
-        <p class='card-title readonly'>${res.prod.name}</p>
-        <span class='card-text hover'>${res.prod.describe}</span><br>
+      `
+      <form name="nameForm-${res.prod.id}">
+      <li id="div-${res.prod.id}">
+        <div class='card' style='width: 18rem;'>
+          <img src=${res.prod.img} class='card-img-top' alt='...' />
+          <div class='card-body'>
+            <p class='card-title readonly'>${res.prod.name}</p>
+            <input name='inputName' type="text" class='input-name hidden' value=${res.prod.name}>
+            <p class='card-text hover'>${res.prod.describe}</p>
+            <input type="text" name="inputDesc" class='input-desc hidden' value=${res.prod.describe}>
 
-          <button name="edit-button" type="click" href='#' data-id=${res.id} class='btn btn-primary edit-button' >Изменить</button>
-          <button type="click" href='#' data-type="delete" data-id=${res.id} class='btn btn-primary delete-button'>съесть</button>
-
+            <button name="edit-button" type="click" href='#' data-id=${res.prod.id} class='btn btn-primary edit-button'>Изменить</button>
+            <button name="save" type="button" href='#' data-id=${res.prod.id} class='btn btn-primary save-button hidden'> сохранить</button>
+            <button type="click" href='#' data-type="delete" data-id=${res.prod.id} class='btn btn-primary delete-button'>съесть</button>
           </div>
         </div>
-       </li>
-       `
+      </li>
+      </form>
+      `
     );
   }
 });
