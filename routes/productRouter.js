@@ -55,24 +55,14 @@ router // удаление
           id,
         },
       });
-      const img
-      console.log(img, '->><<<---');
+      console.log(prod.dataValues.img, '->>!!<<<---');
+      const imgEl = prod.dataValues.img;
+      await fs.unlink(`public${imgEl}`); //удаление фото работает
       const delProd = await Product.destroy({
         where: {
           id: req.params.id,
         },
       });
-      // try {
-      //   const delImg = req.file.path;
-      // await fs.unlink(
-      //   `public${req.body.img}`
-      // ); // удаление фото
-      // } catch (error) {
-      //   console.log(error);
-      // }
-      console.log(req.file.path, 'req.file.path');
-      console.log('--->', req.body.img);
-      fs.unlink(`public${req.body.img}`);
       res.json({ delProd });
     } catch (error) {
       res.json({ error });
@@ -81,11 +71,6 @@ router // удаление
 
 router // обновление продукта
   .route('/edit/:id')
-
-  // prodChange.title = req.body.title;
-  //       await prodChange.save();
-  //       res.json({ prodChange });
-
   .put(async (req, res, next) => {
     console.log('data', req.body);
     try {
