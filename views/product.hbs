@@ -3,15 +3,17 @@
   <form method='post' name='product' action='' style="overflow: hidden; width: 100%; padding: 50px;">
     <input name='name' type='text' placeholder='Название' />
     <input name='describe' type='text' placeholder='Описание' />
-  <select class="" id="inputGroupSelect02">
+  <select class="" id="inputGroupSelect02" name="category">
     <option selected>нету</option>
     {{#each category}}
     <option value={{this.id}}>{{this.name}}</option>
  {{/each}}
   </select>
-    <label for='img'>
+   <input class="img" type="file" name="image" placeholder="img" style="margin-top: 25px;">
+{{!-- /\добавление фото --}}
+    {{!-- <label for='img'>
       <input name='img' type='text' placeholder='IMG' />
-    </label>
+    </label> --}}
     <button type='submit' href='#' class='btn btn-primary'>Добавить</button>
   </form>
   {{/if }}
@@ -28,7 +30,7 @@
             <input name='inputName' type="text" class='input-name hidden' value={{name}}>
             <p class='card-text hover'>{{describe}}</p>
             <input type="text" name="inputDesc" class='input-desc hidden' value={{describe}}>
-            <p class='card-text-categor hover'>{{category_id}}</p>
+            <p class='card-text-categor hover'>{{this.Category.name}}</p>
             {{#if (Admin ../userId)}}
             <button name="edit-button" type="click" href='#' data-id={{id}} class='btn btn-primary edit-button'>Изменить</button>
             <button name="save" type="button" href='#' data-id={{id}} class='btn btn-primary save-button hidden'> сохранить</button>
