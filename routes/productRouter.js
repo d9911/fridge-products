@@ -1,9 +1,10 @@
 const router = require('express').Router();
-const { log } = require('osmosis');
+// const { log } = require('osmosis');
 const { Product, Category } = require('../db/models');
 const upload = require('../middlewares/multer.middleware'); // подключаем multer
 // Product
 const fs = require('fs').promises;
+
 router // добавление
   .route('/')
   .get(async (req, res) => {
@@ -29,10 +30,9 @@ router // добавление
 
       // if (name && describe && img) {
       const prod = await Product.create({
-        // name: name,
-        // describe: describe,
+
         ...req.body,
-        img: req.file.path.replace('public', ''), //измениение пути картинки
+        img: req.file.path.replace('public', ''), // измениение пути картинки
         category_id: category.dataValues.id,
       });
       // console.log('prod--------->', prod);
@@ -49,15 +49,16 @@ router // удаление
     // console.log('----->>>>', req.tytle);
 
     try {
-      const id = req.params.id;
+      const { id } = req.params;
       const prod = await Product.findOne({
         where: {
           id,
         },
       });
-      console.log(prod.dataValues.img, '->>!!<<<---');
+      // console.log(prod.dataValues.img, '->>!!<<<---');
       const imgEl = prod.dataValues.img;
-      await fs.unlink(`public${imgEl}`); //удаление фото работает
+      await fs.unlink(`public${imgEl}`); // удаление фото работает
+
       const delProd = await Product.destroy({
         where: {
           id: req.params.id,
@@ -74,13 +75,13 @@ router // обновление продукта
   .put(async (req, res, next) => {
     console.log('data', req.body);
     try {
-      let { inputName, inputDesc } = req.body;
+      const { inputName, inputDesc } = req.body;
       // console.log('1', req.body);
       if (inputName && inputDesc) {
         // console.log('2');
         const prodEdit = await Product.update(
           { name: inputName, describe: inputDesc },
-          { where: { id: req.params.id } }
+          { where: { id: req.params.id } },
         );
         // console.log('3', { name: inputName, describe: inputDesc });
         return res.json({ name: inputName, describe: inputDesc });

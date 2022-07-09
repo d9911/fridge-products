@@ -8,7 +8,7 @@ const session = require('express-session'); // подключаем модуль
 const FileStore = require('session-file-store')(session); // подключаем модуль session-file-store
 const cors = require('cors');
 
-// const multer = require('multer');// подключаем модуль multer для загрузки файлов 
+// const multer = require('multer');// подключаем модуль multer для загрузки файлов
 // const upload = multer({ dest: 'uploads/' });// подключаем модуль multer
 
 const indexRouter = require('./routes/indexRouter');
@@ -20,7 +20,7 @@ const { checkSession, checkName } = require('./middlewares/checkAuth');
 
 // const bcrypt = require('bcrypt'); // шде будет подключаться модуль bcrypt паролей
 const app = express(); // создаем приложение
-const PORT = process.env.PORT ?? 3001;
+const PORT = process.env.PORT ?? 3004;
 // получаем порт из переменной окружения или присваиваем значение 3000
 
 const sessionConfig = {
@@ -69,6 +69,8 @@ app.use('/error', (req, res) => {
   res.status(404).send('404 Not Found');
 });
 
-app.listen(PORT, () =>
-  console.log(`Server is awesome on http://localhost:${PORT}`, PORT)
-);
+app.use('/*', (req, res) => {
+  res.render('error');
+});
+
+app.listen(PORT, () => console.log(`Server is awesome on http://localhost:${PORT}`, PORT));

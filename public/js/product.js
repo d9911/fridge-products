@@ -1,7 +1,7 @@
 const { product } = document.forms;
 const list = document.querySelector('.list');
 const block = document.querySelector('.container'); // все продукты
-const categoryId = document.getElementById('inputGroupSelect02');
+// const categoryId = document.getElementById('inputGroupSelect02');
 const wrapper = document.querySelector('.wrapper');
 
 product.addEventListener('submit', async (event) => {

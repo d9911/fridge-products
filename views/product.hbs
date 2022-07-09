@@ -3,12 +3,14 @@
   <form method='post' name='product' action='' style="overflow: hidden; width: 100%; padding: 50px;">
     <input name='name' type='text' placeholder='Название' />
     <input name='describe' type='text' placeholder='Описание' />
+
   <select class="" id="inputGroupSelect02" name="category">
     <option selected>нету</option>
     {{#each category}}
     <option value={{this.id}}>{{this.name}}</option>
  {{/each}}
   </select>
+
    <input class="img" type="file" name="image" placeholder="img" style="margin-top: 25px;">
 {{!-- /\добавление фото --}}
     {{!-- <label for='img'>
