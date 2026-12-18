@@ -1,0 +1,68 @@
+@use 'sass:map';
+
+$breakpoints: (
+  sm: 480px,
+  md: 760px,
+  lg: 900px,
+  xl: 1100px,
+);
+
+@mixin below($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin above($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Small uppercase mono label: units, counters, table heads.
+@mixin mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+@mixin card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+}
+
+@mixin field {
+  width: 100%;
+  height: 2.6rem;
+  padding: 0 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &::placeholder {
+    color: var(--ink-subtle);
+  }
+
+  &:focus-visible {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+}
+
+@mixin press {
+  transition: transform 0.15s ease;
+
+  &:active {
+    transform: translateY(1px) scale(0.98);
+  }
+}

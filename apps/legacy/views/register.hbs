@@ -1,0 +1,35 @@
+<div class='row justify-content-center'>
+  <form class='col-md-6 col-lg-4 card border-0 rounded-4 p-4 gap-3' method='POST' action='/register'>
+    <h1 class='h3 fw-semibold mb-0'>Регистрация</h1>
+    {{#if error}}<p class='alert alert-danger py-2 mb-0'>{{error}}</p>{{/if}}
+    <div><label class='form-label mono-label' for='email'>Почта</label><input
+        class='form-control'
+        type='email'
+        name='email'
+        id='email'
+        value='{{email}}'
+        required
+        autocomplete='email'
+      /></div>
+    <div><label class='form-label mono-label' for='name'>Имя</label><input
+        class='form-control'
+        name='name'
+        id='name'
+        value='{{name}}'
+        required
+        maxlength='60'
+        autocomplete='name'
+      /></div>
+    <div><label class='form-label mono-label' for='password'>Пароль</label><input
+        class='form-control'
+        type='password'
+        name='password'
+        id='password'
+        required
+        minlength='4'
+        autocomplete='new-password'
+      /></div>
+    <button class='btn btn-primary rounded-pill' type='submit'>Создать аккаунт</button>
+    <p class='small text-body-secondary mb-0 text-center'>Уже есть аккаунт? <a href='/login'>Войти</a></p>
+  </form>
+</div>

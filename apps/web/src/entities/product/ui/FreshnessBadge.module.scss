@@ -1,0 +1,45 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.6rem;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--ink);
+
+  svg {
+    flex: 0 0 auto;
+  }
+}
+
+.fresh {
+  background: var(--tint-fresh);
+
+  svg {
+    color: var(--status-fresh);
+  }
+}
+
+.soon {
+  background: var(--tint-soon);
+
+  svg {
+    color: var(--status-soon);
+  }
+}
+
+.expired {
+  background: var(--tint-expired);
+
+  svg {
+    color: var(--status-expired);
+  }
+}
+
+.unknown {
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+}

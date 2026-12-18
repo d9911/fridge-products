@@ -1,0 +1,48 @@
+name: fridge
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: fridge
+      POSTGRES_PASSWORD: fridge
+      POSTGRES_DB: fridge
+    ports: ['5436:5432']
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U fridge']
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ../apps/api
+    environment:
+      PORT: 3004
+      DATABASE_URL: postgres://fridge:fridge@db:5432/fridge
+      CORS_ORIGIN: http://localhost:8081
+      SESSION_SECRET: ${SESSION_SECRET:-local-docker-secret-change-me}
+    depends_on:
+      db: { condition: service_healthy }
+    volumes: [uploads:/app/uploads]
+    ports: ['3004:3004']
+
+  # The 2022 Express + Handlebars app, on the same database and photos.
+  legacy:
+    build: ../apps/legacy
+    environment:
+      PORT: 3005
+      DATABASE_URL: postgres://fridge:fridge@db:5432/fridge
+      SESSION_SECRET: ${LEGACY_SESSION_SECRET:-local-docker-legacy-secret}
+    depends_on:
+      api: { condition: service_healthy }
+    volumes: [uploads:/app/uploads]
+    ports: ['3005:3005']
+
+  web:
+    build: ../apps/web
+    depends_on: [api]
+    ports: ['8081:8080']
+
+volumes:
+  pgdata:
+  uploads:

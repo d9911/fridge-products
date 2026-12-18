@@ -1,0 +1,22 @@
+@use '@/shared/ui/styles/mixins' as m;
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.error {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--tint-expired);
+  font-size: 0.875rem;
+}
+
+.hint {
+  @include m.mono-label;
+
+  margin: 0;
+  text-align: center;
+  text-transform: none;
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1012" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Fridge: a products dashboard with expiry dates, stock value and charts. React, TypeScript, Feature-Sliced Design, Express and PostgreSQL." />
+    <meta property="og:title" content="Fridge" />
+    <meta property="og:description" content="Know what is in your fridge and what to eat first." />
+    <meta property="og:image" content="/og-image.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Fridge</title>
+    <script>
+      // Apply the saved theme before the first paint, so there is no flash.
+      try {
+        const t = JSON.parse(localStorage.getItem('fridge:theme'));
+        document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-full);
+  color: var(--ink-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface-muted);
+    color: var(--ink);
+  }
+}
+
+.select {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}

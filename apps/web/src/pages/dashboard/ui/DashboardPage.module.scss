@@ -1,0 +1,22 @@
+@use '@/shared/ui/styles/mixins' as m;
+
+.page,
+.loading,
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.page > header {
+  margin-bottom: 1rem;
+}
+
+.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1rem;
+
+  @include m.below(xl) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

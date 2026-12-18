@@ -1,0 +1,20 @@
+@use '@/shared/ui/styles/mixins' as m;
+
+.shell {
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+  min-height: 100dvh;
+
+  @include m.below(lg) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.main {
+  width: min(100%, 86rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+
+  @include m.below(sm) {
+    padding: 1rem 0.75rem 2rem;
+  }
+}

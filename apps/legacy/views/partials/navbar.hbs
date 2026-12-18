@@ -1,0 +1,35 @@
+<nav class='navbar navbar-expand-lg border-bottom bg-body-tertiary sticky-top'>
+  <div class='container'>
+    <a class='navbar-brand d-flex align-items-center gap-2 fw-semibold' href='/'>
+      <img src='/favicon.svg' width='30' height='30' alt='' />
+      Fridge
+      <span class='badge rounded-pill text-bg-dark font-monospace'>2022</span>
+    </a>
+    <button class='navbar-toggler' type='button' data-bs-toggle='collapse' data-bs-target='#nav' aria-controls='nav' aria-expanded='false' aria-label='Меню'>
+      <span class='navbar-toggler-icon'></span>
+    </button>
+    <div class='collapse navbar-collapse' id='nav'>
+      <ul class='navbar-nav me-auto'>
+        {{#if userId}}
+          <li class='nav-item'><a class='nav-link' href='/product'>Продукты</a></li>
+          <li class='nav-item'><a class='nav-link' href='/category'>Категории</a></li>
+        {{/if}}
+      </ul>
+      {{#if userId}}
+        <form class='d-flex me-lg-3 my-2 my-lg-0' role='search' action='/product'>
+          <input class='form-control rounded-pill' type='search' name='q' placeholder='Найти продукт' aria-label='Найти продукт' />
+        </form>
+      {{/if}}
+      <div class='d-flex align-items-center gap-2'>
+        <button class='btn btn-light rounded-pill' type='button' data-theme-toggle aria-label='Сменить тему'>◐</button>
+        {{#if userId}}
+          <span class='badge rounded-pill text-bg-light border py-2 px-3'>{{userName}}{{#if isAdmin}} · админ{{/if}}</span>
+          <a class='btn btn-outline-dark rounded-pill' href='/logout'>Выйти</a>
+        {{else}}
+          <a class='btn btn-outline-dark rounded-pill' href='/login'>Войти</a>
+          <a class='btn btn-primary rounded-pill' href='/register'>Регистрация</a>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</nav>

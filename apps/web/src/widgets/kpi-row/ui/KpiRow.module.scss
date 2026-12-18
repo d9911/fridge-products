@@ -1,0 +1,75 @@
+@use '@/shared/ui/styles/mixins' as m;
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+
+  @include m.below(xl) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include m.below(sm) {
+    gap: 0.75rem;
+  }
+}
+
+.card {
+  @include m.card;
+
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.5rem;
+
+  @include m.below(sm) {
+    padding: 1.1rem;
+  }
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 0.85rem;
+  border-radius: 10px;
+}
+
+.cyan {
+  background: var(--tint-cyan);
+  color: var(--primary-strong);
+}
+
+.amber {
+  background: var(--tint-soon);
+  color: var(--status-soon);
+}
+
+.red {
+  background: var(--tint-expired);
+  color: var(--status-expired);
+}
+
+.violet {
+  background: var(--tint-violet);
+  color: var(--accent-violet);
+}
+
+.value {
+  font-size: clamp(1.75rem, 3vw, 2.625rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.label {
+  @include m.mono-label;
+
+  margin-top: 0.35rem;
+}
+
+.hint {
+  color: var(--ink-subtle);
+  font-size: 0.8125rem;
+}

@@ -1,0 +1,103 @@
+@use '@/shared/ui/styles/mixins' as m;
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 100dvh;
+  padding: 1rem;
+
+  @include m.below(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  max-width: 13ch;
+  margin: auto 0 0;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+
+  // The one gradient phrase of the page.
+  em {
+    font-style: normal;
+    background: var(--gradient-text);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.lead {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 1.125rem;
+}
+
+.art {
+  position: absolute;
+  top: 2rem;
+  right: clamp(-6rem, -4vw, -2rem);
+  display: grid;
+  gap: 0.75rem;
+  width: clamp(12rem, 26vw, 20rem);
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-brand);
+  opacity: 0.9;
+  transform: rotate(8deg);
+
+  @include m.below(lg) {
+    display: none;
+  }
+}
+
+.shelf {
+  height: 4.5rem;
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.28);
+
+  &:first-child {
+    height: 6rem;
+  }
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 1rem;
+}
+
+.prefs {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.card {
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 24rem);
+}
