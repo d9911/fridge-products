@@ -17,18 +17,8 @@
   ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
   ![Express](https://img.shields.io/badge/Express%205-222222?logo=express&logoColor=white)
   ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+  ![Handlebars](https://img.shields.io/badge/Handlebars-000000?logo=handlebarsdotjs&logoColor=white)
   ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-  ![FSD](https://img.shields.io/badge/Feature--Sliced%20Design-6C5CE7)
-  ![Vite](https://img.shields.io/badge/Vite%208-646CFF?logo=vite&logoColor=white)
-  ![TanStack Query](https://img.shields.io/badge/TanStack%20Query-FF4154?logo=reactquery&logoColor=white)
-  ![React Router](https://img.shields.io/badge/React%20Router-CA4245?logo=reactrouter&logoColor=white)
-  ![Zod](https://img.shields.io/badge/zod-3E67B1?logo=zod&logoColor=white)
-  ![Sequelize](https://img.shields.io/badge/Sequelize-52B0E7?logo=sequelize&logoColor=white)
-  ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
-  ![nginx](https://img.shields.io/badge/nginx-009639?logo=nginx&logoColor=white)
-  ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
-
-  **Legacy app:** ![Handlebars](https://img.shields.io/badge/Handlebars-000000?logo=handlebarsdotjs&logoColor=white) ![Bootstrap](https://img.shields.io/badge/Bootstrap%205-7952B3?logo=bootstrap&logoColor=white) ![Gulp](https://img.shields.io/badge/Gulp%205-CF4647?logo=gulp&logoColor=white) ![Express 4](https://img.shields.io/badge/Express%204-222222?logo=express&logoColor=white)
 
 </div>
 
@@ -50,6 +40,61 @@
   <img src="images/products-ru-light.jpg" width="62%" alt="Список продуктов">
   <img src="images/phone-en-dark.jpg" width="22%" alt="Панель на телефоне, тёмная тема">
 </p>
+
+## Превью
+
+| | |
+| --- | --- |
+| ![Обзор · светлая · русский](images/dashboard-ru-light.jpg) | ![Продукты · тёмная · английский](images/products-en-dark.jpg) |
+| Обзор · светлая · русский | Продукты · тёмная · английский |
+| ![Продукты · светлая · русский](images/products-ru-light.jpg) | ![Fridge 2022 · компьютер](images/legacy-ru-dark.jpg) |
+| Продукты · светлая · русский | Fridge 2022 · компьютер |
+
+<p align="center">
+  <img src="images/phone-en-dark.jpg" width="24%" alt="Телефон · тёмная">
+  <img src="images/phone-ru-light.jpg" width="24%" alt="Телефон · светлая">
+  <img src="images/legacy-phone-dark.jpg" width="24%" alt="Fridge 2022 · телефон">
+  <br>
+  <sub>Телефон · тёмная · Телефон · светлая · Fridge 2022 · телефон</sub>
+</p>
+
+## Технологии
+
+| Слой | Технологии |
+| --- | --- |
+| **Веб-приложение** | ![React 19](https://img.shields.io/badge/React%2019-149ECA?logo=react&logoColor=white) ![TypeScript 6](https://img.shields.io/badge/TypeScript%206-3178C6?logo=typescript&logoColor=white) ![Vite 8](https://img.shields.io/badge/Vite%208-646CFF?logo=vite&logoColor=white) ![TanStack Query](https://img.shields.io/badge/TanStack%20Query-FF4154?logo=reactquery&logoColor=white) ![React Router](https://img.shields.io/badge/React%20Router-CA4245?logo=reactrouter&logoColor=white) ![SCSS modules](https://img.shields.io/badge/SCSS%20modules-CC6699?logo=sass&logoColor=white) ![Feature-Sliced Design](https://img.shields.io/badge/Feature--Sliced%20Design-6C5CE7) |
+| **API** | ![Node.js 24+](https://img.shields.io/badge/Node.js%2024+-5FA04E?logo=nodedotjs&logoColor=white) ![Express 5](https://img.shields.io/badge/Express%205-222222?logo=express&logoColor=white) ![zod 4](https://img.shields.io/badge/zod%204-3E67B1?logo=zod&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Sequelize CLI](https://img.shields.io/badge/Sequelize%20CLI-52B0E7?logo=sequelize&logoColor=white) ![Multer](https://img.shields.io/badge/Multer-222222) ![Nodemailer](https://img.shields.io/badge/Nodemailer-22B573) |
+| **Историческая версия (2022)** | ![Express 4](https://img.shields.io/badge/Express%204-222222?logo=express&logoColor=white) ![Handlebars](https://img.shields.io/badge/Handlebars-000000?logo=handlebarsdotjs&logoColor=white) ![Bootstrap 5](https://img.shields.io/badge/Bootstrap%205-7952B3?logo=bootstrap&logoColor=white) ![Gulp 5](https://img.shields.io/badge/Gulp%205-CF4647?logo=gulp&logoColor=white) ![Sass](https://img.shields.io/badge/Sass-CC6699?logo=sass&logoColor=white) |
+| **Качество** | ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white) ![node:test](https://img.shields.io/badge/node:test-5FA04E?logo=nodedotjs&logoColor=white) ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/Prettier-1A2B34?logo=prettier&logoColor=white) ![Steiger](https://img.shields.io/badge/Steiger-6C5CE7) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white) |
+| **Запуск и поставка** | ![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?logo=docker&logoColor=white) ![nginx](https://img.shields.io/badge/nginx-009639?logo=nginx&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white) ![Make](https://img.shields.io/badge/Make-6D00CC?logo=gnu&logoColor=white) |
+
+## Структура проекта
+
+```text
+fridge-products/
+├── apps/
+│   ├── api/                 # REST API на Express 5 и TypeScript
+│   │   ├── src/             # приложение, конфиг, пул БД, сессии, загрузки
+│   │   │   └── modules/     # по роутеру на ресурс: auth, categories, products
+│   │   └── db/              # миграции и сиды Sequelize CLI
+│   ├── web/                 # React 19 + Vite, Feature-Sliced Design
+│   │   ├── public/          # фавикон, иконка, превью для соцсетей
+│   │   └── src/
+│   │       ├── app/         # роутер, лейауты, провайдеры, токены дизайна
+│   │       ├── pages/       # обзор, продукты, вход, 404
+│   │       ├── widgets/     # сайдбар, KPI, графики, таблицы
+│   │       ├── features/    # вход, диалог продукта, «съесть», фильтры, тема, язык
+│   │       ├── entities/    # продукт, категория, сессия
+│   │       └── shared/      # HTTP-клиент, конфиг, i18n, UI-кит, графики
+│   └── legacy/              # версия 2022 года: Express 4 + Handlebars
+│       ├── views/           # шаблоны Handlebars: лейаут, страницы, partials
+│       ├── assets/          # SCSS и браузерный JS, собирает Gulp
+│       └── gulpfile.js      # сборка: Bootstrap + SCSS → public/
+├── deploy/compose.yaml      # Docker Compose: db, api, web, legacy
+├── docs/                    # переводы, CHANGELOG, скриншоты, исходное ТЗ
+├── Makefile                 # все команды в одном месте
+└── LICENSE                  # Apache 2.0
+```
 
 ## Быстрый старт
 
@@ -124,19 +169,6 @@ VITE_FEATURE_PROFILE=development   # задано в apps/web/.env.development
 Таблица функций: `apps/web/src/shared/config/features.ts`.
 
 ## Разработка
-
-| Код | За что отвечает |
-| --- | --- |
-| `apps/web/src/app/` | Роутер, раскладки, провайдеры, токены дизайна |
-| `apps/web/src/pages/` | Обзор, продукты, вход, «не найдено» |
-| `apps/web/src/widgets/` | Боковая панель, KPI, графики, список «съесть первым», таблица |
-| `apps/web/src/features/` | Вход, окно продукта, «съесть», фильтры, тема, язык |
-| `apps/web/src/entities/` | Продукт, категория, сессия: типы, запросы, мелкий UI |
-| `apps/web/src/shared/` | HTTP-клиент, конфиг, i18n, UI-кит и графики, SCSS-миксины |
-| `apps/api/src/modules/` | Один роутер на ресурс |
-| `apps/api/db/` | Миграции и сиды Sequelize CLI |
-| `apps/legacy/` | Версия 2022 года: Express 4, шаблоны Handlebars, Bootstrap 5, Gulp |
-| `deploy/` | Docker Compose для всего стека |
 
 Веб построен по [Feature-Sliced Design](https://feature-sliced.design). Импорты идут только вниз по слоям, в чужой слайс только через его `index.ts`. ESLint запрещает глубокие импорты, [Steiger](https://github.com/feature-sliced/steiger) проверяет структуру. Графики на чистом SVG и CSS, без библиотек.
 
